@@ -1,0 +1,43 @@
+---
+const { quoteNumber } = Astro.props;
+---
+
+<button
+  class="download-btn"
+  data-quote={quoteNumber}
+>
+  Download PDF
+</button>
+
+<script>
+  document.addEventListener("click", (e) => {
+    if (!(e.target instanceof HTMLElement)) return;
+
+    const btn = e.target.closest(".download-btn");
+    if (!(btn instanceof HTMLButtonElement)) return;
+
+    const quoteNumber = btn.dataset.quote;
+    if (!quoteNumber) return;
+
+    const url = `http://localhost:4321/api/quotes/${quoteNumber}/pdf`;
+    window.open(url, "_blank");
+  });
+</script>
+
+
+<style>
+  .download-btn {
+    padding: 0.5rem 1rem;
+    background: #1f2937;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin: auto;
+  }
+
+  .download-btn:hover {
+    background: #374151;
+  }
+</style>

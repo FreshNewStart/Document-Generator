@@ -5,7 +5,8 @@
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Doc-Generator-Template</title>
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+		<title>Quote Form</title>
 	</head>
 	<body>
 		<slot />
@@ -13,10 +14,19 @@
 </html>
 
 <style>
+	@font-face {
+		font-family: 'Montserrat';
+		src: url(fonts/Montserrat/Montserrat-VariableFont_wght.ttf);
+	}
+	*{
+		font-family: 'Montserrat', 'serif' ;
+	}
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
+		display:flex;
+		flex-direction: column;
 	}
 </style>

@@ -3,12 +3,17 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --port 3000",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.16.6"
+    "astro": "^5.16.6",
+    "dotenv": "^17.2.3",
+    "jspdf": "^3.0.4",
+    "mongodb": "^7.0.0",
+    "mongoose": "^9.0.2",
+    "openai": "^6.15.0"
   }
 }

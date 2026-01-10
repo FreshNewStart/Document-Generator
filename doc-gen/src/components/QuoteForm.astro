@@ -1,0 +1,114 @@
+<form id="quoteForm" class="quote-form">
+  <h2>Create a Quote</h2>
+
+  <label>
+    Client Name *
+    <input type="text" name="clientName" required>
+  </label>
+
+  <label>
+    Attention *
+    <input type="text" name="attention" required>
+  </label>
+
+  <label>
+    Email *
+    <input type="email" name="email" required>
+  </label>
+
+  <label>
+    Date
+    <input type="date" name="date">
+  </label>
+
+  <label>
+    Subject *
+    <textarea name="subject" required></textarea>
+  </label>
+
+  <label>
+    Scope of Works *
+    <textarea name="scopeOfWorks" required></textarea>
+  </label>
+
+  <label>
+    Duration (days) *
+    <input type="number" name="durationDays" required>
+  </label>
+
+  <fieldset id="costBreakdownFieldset">
+    <legend>Cost Breakdown</legend>
+    <div class="cost-item">
+      <textarea class="item" name="item" placeholder="Item" required></textarea>
+      <input class="quantity" type="number" name="quantity" placeholder="Quantity">
+      <input class="unitPrice" type="number" name="unitPrice" placeholder="Unit Price">
+      <input class="cost" type="number" name="cost" placeholder="Cost" readonly>
+      <!-- First item: remove button is hidden -->
+        <button type="button" class="removeCostItem" style="display:none;">Remove</button>
+    </div>
+    <button type="button" id="addCostItem">Add Item</button>
+  </fieldset>
+
+  <label>
+    Subtotal *
+    <input type="number" name="subtotal" required>
+  </label>
+
+  <label>
+    Grand Total + GST *
+    <input type="number" name="grandTotalWithGST" required>
+  </label>
+
+  <label>
+    Remarks *
+    <textarea name="remarks" required></textarea>
+  </label>
+
+  <button type="submit">Submit Quote</button>
+
+  <p id="responseMessage"></p>
+</form>
+<script type="module" src="/quoteForm.js" defer></script>
+
+<style>
+  .quote-form {
+    max-width: 600px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-family: Arial, sans-serif;
+  }
+  .quote-form label {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+  }
+  .quote-form input, .quote-form textarea {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .cost-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .item{
+    width: 100%;
+  }
+  .quantity{
+    width: 50%;
+  }
+  .unitPrice{
+    width: 50%;
+  }
+  .cost{
+    width: 50%;
+  }
+  #addCostItem {
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+</style>

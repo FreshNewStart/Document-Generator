@@ -1,0 +1,64 @@
+---
+/*
+  This component renders static markup.
+  All browser logic lives in pendingQuotes.js
+*/
+---
+
+<section class="pending-quotes">
+  <h2>Pending Quotes</h2>
+
+  <table id="quotesTable">
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Quote #</th>
+        <th>Subject</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="quotesBody">
+      <tr>
+        <td colspan="4">Loading…</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p id="statusMessage"></p>
+</section>
+<script type="module" src="/pendingQuotes.js" defer></script>
+<style>
+    .pending-quotes {
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  text-align: left;
+  background: #f5f5f5;
+}
+
+tr.clickable {
+  cursor: pointer;
+}
+
+tr.clickable:hover {
+  background-color: #eef6ff;
+}
+
+#statusMessage {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+</style>
